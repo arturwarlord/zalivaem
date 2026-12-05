@@ -1,0 +1,47 @@
+# Мем-бот: мем-ролики с баннером Playerok для Instagram Reels.
+# ВАЖНО: это шаблон. Все поля с ПУСТЫМИ значениями или с подсказками в <угловых скобках> нужно заполнить своими.
+# Ничего отсюда не публикуется, пока вы не вставите свои данные.
+
+ig_accounts: []          # <источники>: Instagram-аккаунты, откуда брать мемы (бизнес/авторские — их видит API).
+                         # Выберите свои, не пересекающиеся с другими ботами, например: [kanal_a, kanal_b]
+ig_check_banner: []
+min_views: 50000         # перезаливать только залетевшие ролики — от 50 тыс. просмотров
+channels: []
+min_seconds: 5
+max_seconds: 36          # Instagram отклоняет через API почти все мемы от ~37 с
+min_funny: 0
+posts_per_run: 1
+caption_on_video: false
+banner_paths:
+  default: "/MP4/Стандартный баннер/instagram1.mp4"   # <банер Playerok>: положите свой файл баннера и укажите путь
+gemini_api_key: ""        # <необязательно>: ключ Gemini, если нужен
+telegram_token: ""        # <необязательно>: токен Telegram-бота для уведомлений
+telegram_chat: ""         # <необязательно>: ваш chat_id в Telegram
+cover_url: ""             # <ссылка на обложку>: картинка на вашем GitHub Pages
+post_captions:
+  - "<подпись 1>"
+  - "<подпись 2>"
+hashtags: ""
+instagram_token: ""       # <токен страницы>: постоянный токен Facebook-страницы
+instagram_user_id: ""     # <ID аккаунта Instagram>
+cloudflare_account_id: ""
+cloudflare_api_token: ""
+
+minutes_limit: 2000
+minutes_reserve: 100
+minutes_per_run_guess: 5
+run_hours_utc: [6, 7, 9, 11, 13, 15, 16, 17, 18, 19]   # <время запусков>: по UTC, cron-job.org
+profiles:
+  main:
+    name: "<название вашего аккаунта>"
+    instagram_user_id: ""         # <ID Instagram-аккаунта>
+    instagram_token: ""           # <постоянный токен страницы>
+    token_env: IG_TOKEN_MAIN
+    backgrounds: backgrounds      # фоны из папки backgrounds
+    cover_file: brand/cover.jpg   # замените на свою обложку
+    cover_url: ""                 # ссылка на свою обложку
+    post_captions:
+      - "<подпись 1>"
+      - "<подпись 2>"
+    every: 1                      # публиковать в каждый запуск
+    thrifty: true                 # если минут GitHub не хватает — раз в 2 запуска
