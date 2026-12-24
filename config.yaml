@@ -14,6 +14,8 @@ posts_per_run: 1
 caption_on_video: false
 
 # Формат перезаливаемых видео с кружком: видео внутри круга, наш фон снаружи.
+# В каждом новом репозитории заменяйте этот файл своим баннером: backgrounds/banner.jpg (или .png).
+circle_background: backgrounds/banner.jpg
 # Положите свой баннер (JPG/PNG) в backgrounds/ или backgrounds/<профиль>/.
 circle_canvas_width: 1080
 circle_canvas_height: 1920
