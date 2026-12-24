@@ -31,6 +31,7 @@ DEFAULTS = {
     "instagram_user_id": "",
     "posts_per_run": 1,
     "caption_on_video": False,   # white plate with a caption on the video (off: the text goes only to the post)
+    "circle_background": "backgrounds/banner.jpg",  # this repository's own static background image for circle reposts
 }
 
 
