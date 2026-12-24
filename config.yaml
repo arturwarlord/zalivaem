@@ -12,6 +12,14 @@ max_seconds: 36          # Instagram отклоняет через API почт�
 min_funny: 0
 posts_per_run: 1
 caption_on_video: false
+
+# Формат перезаливаемых видео с кружком: видео внутри круга, наш фон снаружи.
+# Положите свой баннер (JPG/PNG) в backgrounds/ или backgrounds/<профиль>/.
+circle_canvas_width: 1080
+circle_canvas_height: 1920
+circle_diameter: 920       # диаметр круга в итоговом вертикальном ролике
+circle_center_x: 540       # центр круга по горизонтали
+circle_center_y: 960       # центр круга по вертикали
 banner_paths:
   default: "/MP4/Стандартный баннер/instagram1.mp4"   # <банер Playerok>: положите свой файл баннера и укажите путь
 gemini_api_key: ""        # <необязательно>: ключ Gemini, если нужен
