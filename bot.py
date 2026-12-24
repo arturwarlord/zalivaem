@@ -206,7 +206,8 @@ def make(cfg, state, want, cache_state=None):
                 log.info("  %s: в исходнике баннер Playerok — не берём", c["post"])
                 state.data["rejected"].append(c["post"])
                 continue
-        if c.get("cut"):  # their circle without their background, banner and captions
+        is_repost_circle = bool(c.get("cut"))
+        if is_repost_circle:  # extract only the source circle; its original background is discarded
             cut = work / "cut.mp4"
             try:
                 found = circle.cut(src, cut)
@@ -253,11 +254,20 @@ def make(cfg, state, want, cache_state=None):
         OUT.mkdir(exist_ok=True)
         bgs = sorted((BASE / (cfg.backgrounds or "backgrounds")).glob("*.jpg"))
         bg = random.choice(bgs) if bgs else None
-        render.render(src, out.resolve(), ban, info, background=bg,
-                      caption=(verdict.get("caption") or "") if cfg.caption_on_video else "",
-                      round_video=c["round"], work=work.resolve())
+        if is_repost_circle:
+            if not bg:
+                log.warning("  %s: не найден фон в %s — публикацию пропускаю", c["post"], cfg.backgrounds or "backgrounds")
+                state.data["rejected"].append(c["post"])
+                continue
+            circle.render_repost(src, out.resolve(), bg, work.resolve(), cfg)
+            layout = "branded_circle"
+        else:
+            render.render(src, out.resolve(), ban, info, background=bg,
+                          caption=(verdict.get("caption") or "") if cfg.caption_on_video else "",
+                          round_video=c["round"], work=work.resolve())
+            layout = "circle" if c.get("round") else "standard"
         meta = {"post": c["post"], "views": c["views"], "caption": verdict.get("caption") or "",
-                "funny": verdict.get("funny"), "seconds": round(dur, 1)}
+                "funny": verdict.get("funny"), "seconds": round(dur, 1), "layout": layout}
         (OUT / f"{key}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         state.data["used"].append(c["post"])
         state.data["hashes"].append(fp)
