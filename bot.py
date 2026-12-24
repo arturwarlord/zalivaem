@@ -252,16 +252,18 @@ def make(cfg, state, want, cache_state=None):
             continue
         out = OUT / f"{key}.mp4"
         OUT.mkdir(exist_ok=True)
-        bgs = sorted((BASE / (cfg.backgrounds or "backgrounds")).glob("*.jpg"))
-        bg = random.choice(bgs) if bgs else None
         if is_repost_circle:
-            if not bg:
-                log.warning("  %s: не найден фон в %s — публикацию пропускаю", c["post"], cfg.backgrounds or "backgrounds")
+            # One repository = one channel = one explicitly selected brand background.
+            bg = BASE / (cfg.circle_background or "backgrounds/banner.jpg")
+            if not bg.is_file():
+                log.warning("  %s: не найден баннер %s — публикацию пропускаю", c["post"], bg)
                 state.data["rejected"].append(c["post"])
                 continue
             circle.render_repost(src, out.resolve(), bg, work.resolve(), cfg)
             layout = "branded_circle"
         else:
+            bgs = sorted((BASE / (cfg.backgrounds or "backgrounds")).glob("*.jpg"))
+            bg = random.choice(bgs) if bgs else None
             render.render(src, out.resolve(), ban, info, background=bg,
                           caption=(verdict.get("caption") or "") if cfg.caption_on_video else "",
                           round_video=c["round"], work=work.resolve())
