@@ -206,7 +206,7 @@ def make(cfg, state, want, cache_state=None):
                 log.info("  %s: в исходнике баннер Playerok — не берём", c["post"])
                 state.data["rejected"].append(c["post"])
                 continue
-        is_repost_circle = bool(c.get("cut"))
+        is_repost_circle = bool(c.get("cut") or c.get("round"))
         if is_repost_circle:  # extract only the source circle; its original background is discarded
             cut = work / "cut.mp4"
             try:
