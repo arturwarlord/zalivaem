@@ -256,8 +256,7 @@ def make(cfg, state, want, cache_state=None):
             # One repository = one channel = one explicitly selected brand background.
             bg = BASE / (cfg.circle_background or "backgrounds/banner.jpg")
             if not bg.is_file():
-                log.warning("  %s: не найден баннер %s — публикацию пропускаю", c["post"], bg)
-                state.data["rejected"].append(c["post"])
+                log.warning("  %s: не найден баннер %s — пропускаю до следующего запуска", c["post"], bg)
                 continue
             circle.render_repost(src, out.resolve(), bg, work.resolve(), cfg)
             layout = "branded_circle"
